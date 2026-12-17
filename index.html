@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091c29">
+  <meta name="description" content="SalaryTracker — интерактивное демо личного табеля и расчёта зарплаты для сменного графика.">
+  <title>SalaryTracker — Portfolio Demo | IS Dev Lab</title>
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="top wrap">
+    <a class="brand" href="./index.html"><img src="./icons/icon-192.png" alt="" width="42" height="42"><span>SalaryTracker<small>IS Dev Lab</small></span></a>
+    <nav aria-label="Навигация"><a href="#about">О проекте</a><a href="#workflow">Возможности</a><a class="button small" href="./app.html">Открыть демо</a></nav>
+  </header>
+  <main>
+    <section class="hero wrap" id="about">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> Интерактивная демонстрация</p>
+        <h1>Рабочее время.<br> Зарплата.<br><em>Всё под контролем.</em></h1>
+        <p class="intro">Я работаю посменно. Ночные, подработки и отгулы усложняют прогноз заработка и сверку с расчётным листком. Поэтому я создал SalaryTracker — личный табель с прозрачным расчётом начислений и удержаний.</p>
+        <a class="button large" href="./app.html">Запустить SalaryTracker <span aria-hidden="true">↗</span></a>
+        <p class="safe">Все данные, тарифы и расчётный листок в демоверсии вымышлены. Регистрация не требуется.</p>
+        <div class="platforms"><span>Веб-приложение / PWA</span><span>Android-продукт</span><span>Local-first</span></div>
+      </div>
+      <div class="preview">
+        <div class="preview-head"><div class="dots"><i></i><i></i><i></i></div><span>SalaryTracker · живое демо</span><a href="./app.html" aria-label="Открыть приложение полностью">↗</a></div>
+        <iframe src="./app.html" title="Интерактивная демонстрация SalaryTracker" loading="eager"></iframe>
+        <div class="preview-foot"><span>Демо-месяц</span><a href="./app.html">Открыть на весь экран ↗</a></div>
+      </div>
+    </section>
+    <section id="workflow" class="wrap section">
+      <div class="section-title"><h2>От табеля до сверки</h2><p>Попробуйте весь сценарий в приложении.</p></div>
+      <div class="steps">
+        <article><span class="step-icon" aria-hidden="true">▦</span><h3>График и факт</h3><p>Откройте календарь. Измените смену или дополнительный выход, чтобы увидеть влияние на часы.</p></article>
+        <article><span class="step-icon" aria-hidden="true">₽</span><h3>Расчёт и прогноз</h3><p>Переключите Факт и План. Посмотрите начисления, удержания и ожидаемую выплату.</p></article>
+        <article><span class="step-icon" aria-hidden="true">⇄</span><h3>Сверка с расчёткой</h3><p>Сопоставьте расчёт и условный расчётный листок. В учебном сценарии специально заложено расхождение.</p></article>
+      </div>
+    </section>
+    <section class="wrap section story">
+      <div><p class="eyebrow">Мой вклад</p><h2>От собственной задачи до работающего продукта</h2><p>Я определял требования, проектировал сценарии, согласовывал интерфейс, тестировал и принимал релизы. Код создавался с помощью ИИ как инструмента разработки.</p></div>
+      <div class="validation"><h3>Как проверял расчёты</h3><p>Сверял итоговую сумму и отдельные строки с реальными расчётными листками, проверял ночные часы, сверхурочные, отгулы и сохранность данных.</p><div class="tech"><span>JavaScript</span><span>HTML / CSS</span><span>Service Worker</span><span>LocalStorage</span><span>JSON</span></div></div>
+    </section>
+    <section class="wrap final-cta"><div><h2>Попробуйте сами</h2><p>Работайте с примером, а затем восстановите исходный сценарий в настройках.</p></div><a class="button large" href="./app.html">Открыть приложение ↗</a></section>
+  </main>
+  <footer class="wrap"><span>SalaryTracker · IS Dev Lab</span><span>Portfolio Demo — не официальный расчёт работодателя</span></footer>
+  <script>if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});</script>
+</body>
+</html>

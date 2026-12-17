@@ -1,0 +1,4 @@
+.demo-tag{font-size:11px;letter-spacing:.08em;color:var(--accent);font-weight:750;border:1px solid currentColor;border-radius:20px;padding:4px 8px;vertical-align:middle;white-space:nowrap}
+.demo-strip{display:flex;align-items:center;justify-content:space-between;font-size:12px;padding:6px 0 8px;color:var(--muted);gap:10px}
+.demo-strip a{color:var(--accent);text-decoration:none;font-weight:650}
+#stFrame .st-header .demo-strip{margin:0 2px}

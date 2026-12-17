@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="Расчёт зарплаты по часам, журнал выходных и сверхурочных, ночные, отгулы и сверка с расчётным листком." />
+  <meta name="theme-color" content="#07111f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SalaryTracker Demo" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Личный табель зарплаты" />
+  <meta property="og:description" content="Расчёт зарплаты по часам: выходные, сверхурочные, ночные, отгулы и сверка по месяцам." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <title>SalaryTracker — Portfolio Demo</title>
+  <style>
+    :root{color-scheme:dark;--bg:#07111f;--panel:#0d1b2d;--panel2:#12233a;--line:#203650;--text:#eef6ff;--muted:#91a6bd;--accent:#5eead4;--accent2:#38bdf8;--positive:#86efac;--warn:#fbbf24;--danger:#fb7185;--shadow:0 18px 50px rgba(0,0,0,.28)}
+    *{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:radial-gradient(circle at 10% 0%,#102742 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button,input,select,textarea{font:inherit}.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 56px}header{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;margin-bottom:18px}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:800}h1{font-size:clamp(28px,6vw,44px);line-height:1.02;margin:7px 0 8px;letter-spacing:-.04em}.subtitle{color:var(--muted);margin:0;max-width:780px;line-height:1.5}.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.ghost,.primary,.danger-btn{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);border-radius:13px;padding:10px 13px;cursor:pointer}.ghost:hover{background:rgba(255,255,255,.07)}.primary{background:rgba(94,234,212,.13);border-color:rgba(94,234,212,.35);color:#ddfff9;font-weight:800}.danger-btn{border-color:rgba(251,113,133,.28);color:#fecdd3}.monthbar{display:grid;grid-template-columns:minmax(180px,260px) 1fr;gap:14px;align-items:end;margin-bottom:18px}.month-info{color:var(--muted);font-size:12px;line-height:1.5}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(350px,.82fr);gap:18px;align-items:start}.card{background:linear-gradient(180deg,rgba(18,35,58,.93),rgba(10,25,43,.96));border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}.card-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.card h2{font-size:18px;margin:0}.small{font-size:12px;color:var(--muted)}.body{padding:18px 20px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}label{display:block}.label{display:flex;justify-content:space-between;gap:8px;align-items:end;color:#cfe0f3;font-size:13px;margin-bottom:6px}.hint{font-size:11px;color:var(--muted);text-align:right}input,select,textarea{width:100%;border:1px solid #29415e;background:#071522;color:#fff;border-radius:12px;padding:12px 13px;outline:none;transition:.15s}textarea{resize:vertical;min-height:44px}input:focus,select:focus,textarea:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(56,189,248,.12)}details{margin-top:15px;border-top:1px solid var(--line);padding-top:14px}summary{cursor:pointer;color:#cfe0f3;font-weight:700;user-select:none}.advanced{margin-top:14px}.hero{padding:22px 20px;background:linear-gradient(135deg,rgba(56,189,248,.13),rgba(94,234,212,.08));border-bottom:1px solid var(--line)}.hero .kicker{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.money{font-size:clamp(34px,7vw,54px);font-weight:900;letter-spacing:-.045em;margin:5px 0;color:#f8fbff}.money small{font-size:.48em;color:var(--muted);font-weight:700}.hero-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}.mini{background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.08);padding:11px 12px;border-radius:14px}.mini b{display:block;margin-top:3px;font-size:18px}.mini span{color:var(--muted);font-size:12px}.breakdown{display:grid;gap:0}.row{display:flex;justify-content:space-between;gap:18px;padding:10px 0;border-bottom:1px dashed rgba(145,166,189,.2)}.row:last-child{border-bottom:0}.row span{color:#c8d8e9}.row b{text-align:right;white-space:nowrap}.subrow{padding-left:12px;font-size:13px}.subrow span{color:var(--muted)}.positive{color:var(--positive)!important}.danger{color:var(--danger)!important}.accent{color:var(--accent)!important}.verified{margin:0 0 16px;padding:11px 13px;border-radius:14px;background:rgba(134,239,172,.06);border:1px solid rgba(134,239,172,.2);font-size:12px;color:#c9f7d7;line-height:1.55}.note{margin-top:14px;padding:13px 14px;border-radius:14px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.22);color:#f3dfaa;font-size:12px;line-height:1.58}.formula{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#d8f3ff}.footer{margin-top:16px;color:var(--muted);font-size:12px;text-align:center}.status{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;background:var(--positive);box-shadow:0 0 10px rgba(134,239,172,.5)}
+    .ledger{margin-top:18px}.entry-form{display:grid;grid-template-columns:1.05fr 1.25fr .75fr .75fr .9fr;gap:10px;align-items:end}.entry-form .wide{grid-column:span 3}.entry-form .actions-cell{display:flex;gap:8px}.entry-form .actions-cell button{flex:1}.duration-note{margin:9px 0 0;color:var(--muted);font-size:12px}.ledger-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0}.stat{padding:11px 12px;border-radius:14px;background:rgba(0,0,0,.17);border:1px solid rgba(255,255,255,.07)}.stat span{display:block;color:var(--muted);font-size:11px}.stat b{display:block;margin-top:4px;font-size:17px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:15px}.ledger-table{width:100%;border-collapse:collapse;min-width:850px;font-size:12px}.ledger-table th,.ledger-table td{padding:10px 9px;border-bottom:1px solid rgba(145,166,189,.15);text-align:left;vertical-align:top}.ledger-table th{position:sticky;top:0;background:#0d1b2d;color:#9fb5ca;font-weight:800}.ledger-table tr:last-child td{border-bottom:0}.ledger-table .num{text-align:right;white-space:nowrap}.ledger-table .muted{color:var(--muted)}.tiny-btn{padding:5px 8px;border-radius:9px;border:1px solid #2d4662;background:#0a1929;color:#dcecff;cursor:pointer;margin-right:4px}.tiny-btn.delete{border-color:rgba(251,113,133,.28);color:#fecdd3}.empty{padding:22px;text-align:center;color:var(--muted)}.journal-impact{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-top:12px;padding:13px 14px;border-radius:14px;background:rgba(94,234,212,.07);border:1px solid rgba(94,234,212,.22)}.journal-impact strong{font-size:20px;color:var(--accent)}
+    .weekend{margin-top:18px}.weekend-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:12px;align-items:end}.quick-buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.quick-buttons button{border:1px solid #2c4766;background:#0b1a2b;color:#dcecff;padding:8px 11px;border-radius:11px;cursor:pointer}.weekend-result{margin-top:14px;padding:14px;border-radius:16px;border:1px solid rgba(94,234,212,.25);background:rgba(94,234,212,.07);display:flex;justify-content:space-between;align-items:center;gap:14px}.weekend-result strong{font-size:23px;color:var(--accent)}
+    #printReport{display:none}
+    @media(max-width:940px){.grid{grid-template-columns:1fr}.result-card{order:-1}.entry-form{grid-template-columns:1fr 1fr}.entry-form .wide{grid-column:1/-1}.entry-form .actions-cell{grid-column:1/-1}.ledger-stats{grid-template-columns:1fr 1fr}}
+    @media(max-width:620px){header{display:block}.actions{justify-content:flex-start;margin-top:14px}.monthbar{grid-template-columns:1fr}.fields{grid-template-columns:1fr}.card-head,.body,.hero{padding-left:16px;padding-right:16px}.hero-row{grid-template-columns:1fr}.entry-form{grid-template-columns:1fr}.entry-form .wide,.entry-form .actions-cell{grid-column:auto}.ledger-stats{grid-template-columns:1fr 1fr}.weekend-grid{grid-template-columns:1fr}.row{font-size:13px}.money{font-size:40px}}
+    @media print{
+      @page{size:A4;margin:12mm} body{background:#fff;color:#111;font-family:Arial,sans-serif}.wrap{display:none!important}#printReport{display:block!important;color:#111}#printReport h1{font-size:24px;margin:0 0 4px}#printReport h2{font-size:16px;margin:20px 0 8px}#printReport .p-muted{color:#555;font-size:11px}#printReport .p-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}#printReport .p-box{border:1px solid #bbb;padding:8px;border-radius:6px}#printReport .p-box b{display:block;font-size:16px;margin-top:3px}#printReport table{width:100%;border-collapse:collapse;font-size:10px}#printReport th,#printReport td{border:1px solid #bbb;padding:5px;text-align:left}#printReport th{background:#eee}#printReport .right{text-align:right}#printReport .p-total{font-size:20px;font-weight:700;margin-top:12px}
+    }
+  
+    /* PWA/mobile hardening */
+    html,body{max-width:100%;overflow-x:hidden!important}
+    body,.wrap,.grid,.card,.body,.ledger,.entry-form,.fields,.table-wrap,.journal-impact,.weekend-grid{min-width:0!important;max-width:100%!important}
+    .wrap{width:100%!important;padding-left:max(10px,env(safe-area-inset-left))!important;padding-right:max(10px,env(safe-area-inset-right))!important;padding-bottom:max(40px,env(safe-area-inset-bottom))!important}
+    .grid>*,.entry-form>*,.fields>*,.weekend-grid>*{min-width:0!important}
+    input,select,textarea,button{min-width:0!important;max-width:100%!important}
+    .verified,.note,.duration-note,.month-info,.journal-impact span,.label,.hint{overflow-wrap:anywhere;word-break:break-word}
+    .entry-form .actions-cell{min-width:0!important}
+    .entry-form .actions-cell button{white-space:normal!important;overflow-wrap:anywhere}
+    .table-wrap{overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+    .ledger-table{max-width:none}
+    #installBar{position:sticky;bottom:max(10px,env(safe-area-inset-bottom));z-index:100;margin:12px auto 0;max-width:760px;background:rgba(13,27,45,.96);backdrop-filter:blur(16px);border:1px solid rgba(94,234,212,.28);border-radius:16px;padding:12px 13px;box-shadow:0 16px 40px rgba(0,0,0,.34);display:none;gap:10px;align-items:center}
+    #installBar .install-copy{min-width:0;flex:1;color:#cfe0f3;font-size:12px;line-height:1.45}
+    #installBar .install-copy b{display:block;color:#fff;font-size:13px;margin-bottom:2px}
+    #installBar .install-actions{display:flex;gap:7px;flex-wrap:wrap}
+    #installBar button{padding:8px 10px;border-radius:10px;border:1px solid #2d4662;background:#0a1929;color:#eaf6ff}
+    #installBar button.primary-install{border-color:rgba(94,234,212,.35);background:rgba(94,234,212,.13);color:#ddfff9;font-weight:800}
+    @media(max-width:620px){
+      .wrap{padding-top:max(12px,env(safe-area-inset-top))!important}
+      .card{border-radius:16px!important}
+      .card-head,.body,.hero{padding-left:12px!important;padding-right:12px!important}
+      .card-head{align-items:flex-start}
+      .entry-form{grid-template-columns:minmax(0,1fr)!important}
+      .entry-form .wide,.entry-form .actions-cell{grid-column:auto!important}
+      .entry-form .actions-cell{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important}
+      .entry-form .actions-cell button{width:100%!important}
+      .ledger-stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+      .journal-impact{display:block!important}
+      .journal-impact strong{display:block;margin-top:6px;font-size:18px!important}
+      .actions{width:100%}
+      .actions button{flex:1 1 140px}
+      .row{align-items:flex-start}
+      .row span{min-width:0;overflow-wrap:anywhere}
+      .row b{max-width:46%;white-space:normal!important}
+      h1{font-size:30px!important}
+      #installBar{margin-left:10px;margin-right:10px;align-items:flex-start;flex-direction:column}
+      #installBar .install-actions{width:100%}
+      #installBar .install-actions button{flex:1}
+    }
+    @media(max-width:390px){.ledger-stats{grid-template-columns:minmax(0,1fr)!important}.hero-row{grid-template-columns:minmax(0,1fr)!important}.quick-buttons button{flex:1 1 64px}}
+
+  </style>
+<style>
+html:not([data-salary-ready]) body > :not(#salaryBoot){display:none!important}
+#salaryBoot{position:fixed;inset:0;z-index:2147483647;display:grid;align-content:center;justify-items:center;gap:12px;background:#102732;color:#f4fafb;font:16px system-ui}
+html[data-salary-ready] #salaryBoot{display:none}
+</style>
+<link rel="stylesheet" href="./redesign.css"><link rel="stylesheet" href="./demo-app.css">
+</head>
+<body>
+<div id="salaryBoot" role="status"><span>Загрузка SalaryTracker…</span></div>
+<script>
+(() => {
+  function showRetry() {
+    if (document.documentElement.dataset.salaryReady) return;
+    let box = document.getElementById('salaryBoot');
+    if (!box) { box=document.createElement('div');box.id='salaryBoot';document.body.append(box); }
+    box.textContent='Не удалось открыть интерфейс SalaryTracker.';
+    const retry=document.createElement('button');retry.type='button';retry.textContent='Повторить';
+    retry.onclick=()=>location.reload();box.append(retry);
+  }
+  window.addEventListener('load',()=>setTimeout(showRetry,0),{once:true});
+  setTimeout(showRetry,12000);
+})();
+</script>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">Зарплата · журнал факта · прогноз · v3.7 PWA</div>
+      <h1>Личный табель зарплаты</h1>
+      <p class="subtitle">Фиксируй выходы и сверхурочные до минуты. Приложение хранит каждый месяц отдельно, сразу пересчитывает ожидаемую зарплату и готовит отчёт для сверки с расчётным листком.</p>
+    </div>
+    <div class="actions">
+      <button class="ghost" id="printBtn" type="button">🖨 PDF / печать</button>
+      <button class="ghost" id="exportBtn" type="button">⇩ Архив</button>
+
+      <button class="danger-btn" id="resetMonthBtn" type="button">↺ Сбросить месяц</button>
+    </div>
+  </header>
+
+  <div class="card monthbar">
+    <div class="body" style="padding-top:14px;padding-bottom:14px">
+      <label><div class="label"><span>Расчётный месяц</span></div><input id="monthPicker" type="month"></label>
+    </div>
+    <div class="body month-info" style="padding-top:14px;padding-bottom:14px">Каждый месяц сохраняется отдельно на этом устройстве. При переходе на новый месяц ставка, проценты и настройки переносятся, а часы и журнал начинаются с нуля.</div>
+  </div>
+
+  <main class="grid">
+    <section>
+      <section class="card">
+        <div class="card-head"><h2>Журнал фактически отработанного</h2><div class="status"><span class="dot"></span> автосохранение</div></div>
+        <div class="body">
+          <div class="verified">Записывай фактическое время <b>до минуты</b>. «Факт» сохраняет реальную длительность, а «оплачиваемые часы» можно исправить отдельно, если табель округлил иначе.</div>
+          <div class="entry-form">
+            <label><div class="label"><span>Дата</span></div><input id="entryDate" type="date"></label>
+            <label><div class="label"><span>Тип</span></div><select id="entryType">
+              <option value="weekend">Выходной — за оплату</option>
+              <option value="overtime">Сверхурочные — за оплату</option>
+              <option value="compEarn">Выходной — за отгул (+11,2 ч)</option>
+              <option value="compUse">Отгул — использован</option>
+              <option value="basePlus">Корректировка тарифных часов +</option>
+              <option value="baseMinus">Неоплачиваемое отсутствие −</option>
+              <option value="note">Только запись, без расчёта</option>
+            </select></label>
+            <label><div class="label"><span>Начало</span><span class="hint">2201 → 22:01</span></div><input id="entryStart" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="22:01"></label>
+            <label><div class="label"><span>Окончание</span><span class="hint">можно цифрами</span></div><input id="entryEnd" type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="06:00"></label>
+            <label><div class="label"><span id="entryHoursLabel">Часы к оплате</span><span class="hint" id="entryHoursHint">можно поправить</span></div><input id="entryPaidHours" inputmode="decimal" placeholder="2,00"></label>
+            <label class="wide"><div class="label"><span>Комментарий</span><span class="hint">необязательно</span></div><input id="entryComment" placeholder="Напр. остался после смены / выход по заявке"></label>
+            <div class="actions-cell"><button class="primary" id="addEntryBtn" type="button">+ Зафиксировать</button><button class="ghost" id="cancelEditBtn" type="button" hidden>Отмена</button></div>
+          </div>
+          <div class="duration-note" id="durationNote">Укажи начало и окончание — длительность посчитается автоматически.</div>
+
+          <div class="ledger-stats">
+            <div class="stat"><span>Выходные за оплату</span><b id="logWeekendHours">0 ч</b></div>
+            <div class="stat"><span>Сверхурочные</span><b id="logOvertimeHours">0 ч</b></div>
+            <div class="stat"><span>Отгул — было на начало</span><b id="logCompStart">0 ч</b></div>
+            <div class="stat"><span>Отгул заработано</span><b class="positive" id="logCompEarn">+0 ч</b></div>
+            <div class="stat"><span>Отгул списано</span><b id="logCompUsed">0 ч</b></div>
+            <div class="stat"><span>Остаток отгула</span><b class="accent" id="logCompBalance">0 ч</b></div>
+            <div class="stat"><span>Записей</span><b id="logCount">0</b></div>
+          </div>
+          <div class="duration-note" id="compBalanceFormula">Банк отгулов: 0 + 0 − 0 = 0 ч</div>
+
+          <div class="table-wrap"><table class="ledger-table">
+            <thead><tr><th>Дата</th><th>Тип</th><th>Время</th><th class="num">Факт</th><th class="num">К учёту</th><th class="num">Прогноз</th><th>Комментарий</th><th></th></tr></thead>
+            <tbody id="ledgerBody"></tbody>
+          </table></div>
+          <div class="journal-impact"><span>Ожидаемый вклад записей журнала в зарплату</span><strong id="journalNetImpact">+0 ₽</strong></div>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top:18px">
+        <div class="card-head"><h2>Расчёт месяца</h2><div class="small">журнал имеет приоритет над ручным итогом</div></div>
+        <div class="body">
+          <div class="fields">
+            <label><div class="label"><span>Обычные тарифные часы</span><span class="hint">отгул их не уменьшает</span></div><input id="baseHours" inputmode="decimal"></label>
+            <label style="grid-column:1/-1"><span><input type="checkbox" id="payrollHours" style="width:auto"> Использовать ручные часы выходных и сверхурочных для расчёта</span></label>
+<label><div class="label"><span>Выходные — ручной итог</span><span class="hint">по галочке или при пустом журнале</span></div><input id="weekendHours" inputmode="decimal"></label>
+            <label><div class="label"><span>Разряд</span><span class="hint" id="gradeRateHint">4-й: 320 ₽/ч</span></div><select id="grade"><option value="4">4 разряд</option><option value="5">5 разряд</option><option value="6">6 разряд</option><option value="custom">Другой / вручную</option></select></label>
+            <label><div class="label"><span>Часовая ставка, ₽</span><span class="hint">всегда можно поправить</span></div><input id="hourlyRate" inputmode="decimal"></label>
+            <label><div class="label"><span>Стаж, полных лет</span><span class="hint" id="servicePctHint">введи стаж</span></div><input id="serviceYears" inputmode="decimal" placeholder="4"></label>
+            <label><div class="label"><span>Надбавка за стаж, %</span><span class="hint">ручная корректировка разрешена</span></div><input id="serviceBonusPct" inputmode="decimal"></label>
+            <label><div class="label"><span>Ночных смен</span><span class="hint">помощник</span></div><input id="nightShifts" inputmode="decimal"></label>
+            <label><div class="label"><span>Ночных часов всего</span><span class="hint">главное поле</span></div><input id="nightHoursActual" inputmode="decimal"></label>
+            <label><div class="label"><span>Сверхурочные — ручной итог</span><span class="hint">по галочке или при пустом журнале</span></div><input id="overtimeHours" inputmode="decimal"></label>
+            <label><div class="label"><span>Было отгулов на начало месяца, ч</span><span class="hint">например 15,6</span></div><input id="compStartBalance" inputmode="decimal"></label>
+            <label><div class="label"><span>Аванс, ₽</span></div><input id="advance" inputmode="decimal"></label>
+            <label><div class="label"><span>Количество обедов</span><span class="hint">для контроля</span></div><input id="mealCount" inputmode="decimal"></label>
+            <label><div class="label"><span>Дотация на питание, ₽</span><span class="hint">как в расчётке, начисление</span></div><input id="mealSubsidyActual" inputmode="decimal"></label>
+            <label><div class="label"><span>Удержание за питание, ₽</span><span class="hint">как в расчётке, полная сумма</span></div><input id="mealDeductionActual" inputmode="decimal"></label>
+            <label><div class="label"><span>НДФЛ по расчётке, ₽</span><span class="hint">0 = считать автоматически 13%</span></div><input id="taxActual" inputmode="decimal"></label>
+          </div>
+          <details>
+            <summary>Дополнительные параметры</summary>
+            <div class="fields advanced">
+              <label><div class="label"><span>Ночных часов за смену</span></div><input id="nightHoursPerShift" inputmode="decimal"></label>
+              <label><div class="label"><span>Ночная доплата, %</span></div><input id="nightPct" inputmode="decimal"></label>
+              <label><div class="label"><span>Основная премия, %</span></div><input id="regularPremiumPct" inputmode="decimal"></label>
+              <label><div class="label"><span>Районный коэффициент, %</span></div><input id="districtPct" inputmode="decimal"></label>
+              <label><div class="label"><span>Доплата к сверхурочным, %</span></div><input id="overtimeExtraPct" inputmode="decimal"></label>
+              <label><div class="label"><span>Стим. выплата за сверхурочные, %</span></div><input id="overtimeStimPct" inputmode="decimal"></label>
+              <label><div class="label"><span>Отгул за выход, ч</span><span class="hint">обычно 11,2</span></div><input id="compEarnPerShift" inputmode="decimal"></label>
+              <label><div class="label"><span>Дополнительная премия, %</span></div><input id="extraPremiumPct" inputmode="decimal"></label>
+              <label><div class="label"><span>Праздничные / прочее, ₽</span></div><input id="holidayBonus" inputmode="decimal"></label>
+              <label><div class="label"><span>НДФЛ, %</span></div><input id="taxPct" inputmode="decimal"></label>
+              <div class="note" style="grid-column:1/-1"><b>Питание теперь считается напрямую как в расчётке:</b> дотация добавляется к начислениям, а полная сумма питания идёт отдельным удержанием. Количество обедов нужно для проверки средней стоимости, но само по себе деньги не рассчитывает.</div>
+            </div>
+          </details>
+          <div class="note"><b>Ставка хранится по каждому месяцу отдельно.</b> Примерные ставки демонстрационного сценария. Все значения условные.</div>
+          <div class="quick-buttons" style="margin-top:10px"><button class="ghost" id="rememberGradeRateBtn" type="button">💾 Запомнить ставку для разряда</button><button class="ghost" id="rememberServicePctBtn" type="button">💾 Запомнить % для стажа</button></div>
+          <div class="note"><b>Важно:</b> если в журнале есть хотя бы одна запись «выходной — за оплату» или «сверхурочные», журнал становится источником часов для этой категории и <b>не складывается</b> с ручным итогом. «Выходной — за отгул» и «Отгул — использован» влияют только на банк отгулов и зарплату не меняют.</div>
+
+          <div class="weekend">
+            <div class="card-head" style="padding:0 0 12px;border:0"><h2>Быстрый прогноз дополнительного выхода</h2></div>
+            <div class="weekend-grid">
+              <label><div class="label"><span>Часов</span></div><input id="extraHours" inputmode="decimal"></label>
+              <div class="mini"><span>≈ за 1 час</span><b id="extraPerHour">0 ₽</b></div>
+              <div class="mini"><span>≈ за 12 часов</span><b id="extra12">0 ₽</b></div>
+            </div>
+            <div class="quick-buttons"><button type="button" data-extra="8">8 ч</button><button type="button" data-extra="10">10 ч</button><button type="button" data-extra="12">12 ч</button><button type="button" data-extra="16">16 ч</button><button type="button" data-extra="24">24 ч</button><button type="button" data-extra="40">40 ч</button><button type="button" data-extra="50">50 ч</button><button type="button" data-extra="60">60 ч</button></div>
+            <div class="weekend-result"><span>Добавится на руки</span><strong id="extraResult">0 ₽</strong></div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <aside class="card result-card">
+      <div class="hero">
+        <div class="kicker">Прогноз на руки за месяц · вместе с авансом</div>
+        <div class="money" id="totalInHand">0 <small>₽</small></div>
+        <div class="hero-row"><div class="mini"><span>К выплате сейчас</span><b class="accent" id="payNow">0 ₽</b></div><div class="mini"><span>Начислено всего</span><b id="gross">0 ₽</b></div></div>
+      </div>
+      <div class="body">
+        <div class="breakdown">
+          <div class="row"><span>Обычных часов с корректировками</span><b id="effectiveBaseHours">0 ч</b></div>
+          <div class="row"><span>Выходных часов всего</span><b id="effectiveWeekendHours">0 ч</b></div>
+          <div class="row"><span>Сверхурочных часов всего</span><b id="effectiveOvertimeHours">0 ч</b></div>
+          <div class="row"><span>Банк отгулов на конец месяца</span><b class="accent" id="compBalanceOut">0 ч</b></div>
+          <div class="row"><span>Тарифных часов</span><b id="totalHours">0 ч</b></div>
+          <div class="row"><span>Оплата по тарифу</span><b id="basePay">0 ₽</b></div>
+          <div class="row"><span>Ночных часов</span><b id="nightHoursOut">0 ч</b></div>
+          <div class="row"><span>Доплата за ночные</span><b id="nightPay">0 ₽</b></div>
+          <div class="row"><span>Основная премия</span><b id="regularPremium">0 ₽</b></div>
+          <div class="row"><span>Доплата за выходные</span><b id="weekendPay">0 ₽</b></div>
+          <div class="row"><span>Осн. оплата сверхурочных</span><b id="overtimeBase">0 ₽</b></div>
+          <div class="row subrow"><span>Доплата за сверхурочные</span><b id="overtimeExtra">0 ₽</b></div>
+          <div class="row subrow"><span>Стим. выплата за сверхурочные</span><b id="overtimeStim">0 ₽</b></div>
+          <div class="row"><span>Надбавка за стаж</span><b id="serviceBonusPay">0 ₽</b></div>
+          <div class="row"><span>Дополнительная премия</span><b id="extraPremium">0 ₽</b></div>
+          <div class="row"><span>Праздничные / прочее</span><b id="otherIncome">0 ₽</b></div>
+          <div class="row"><span>Районный коэффициент</span><b id="districtPay">0 ₽</b></div>
+          <div class="row"><span>Дотация на питание</span><b id="mealSubsidy">0 ₽</b></div>
+          <div class="row"><span>НДФЛ</span><b class="danger" id="tax">−0 ₽</b></div><div class="row subrow"><span>НДФЛ по формуле 13% (для контроля)</span><b id="taxCalculated">0 ₽</b></div>
+          <div class="row"><span>Аванс</span><b class="danger" id="advanceOut">−0 ₽</b></div>
+          <div class="row"><span>Удержание за питание</span><b class="danger" id="mealOut">−0 ₽</b></div>
+          <div class="row subrow"><span>Обедов / средняя полная стоимость</span><b id="mealAvgFull">0 / 0 ₽</b></div>
+          <div class="row subrow"><span>Средняя твоя часть за обед</span><b id="mealAvgOwn">0 ₽</b></div>
+        </div>
+        <details>
+          <summary>Текущая модель расчёта</summary>
+          <div class="note">
+            <b>Тариф:</b> (обычные + выходные) × ставка.<br><br>
+            <b>Ночные:</b> ночные часы × ставка × выбранный процент.<br><br>
+            <b>Основная премия:</b> (тариф + ночные + основная сверхурочная) × выбранный процент.<br><br>
+            <b>Надбавка за стаж:</b> (тариф + основная сверхурочная) × выбранный процент.<br><br>
+            <b>Сверхурочные:</b> Основная оплата + настроенные доплаты. Формулы можно сверять с новыми расчётками.<br><br>
+            <b>Питание:</b> дотация вводится отдельным начислением, полная сумма питания — отдельным удержанием, как в расчётке.
+          </div>
+        </details>
+      </div>
+    </aside>
+  </main>
+  
+<div id="installBar" role="status" aria-live="polite">
+  <div class="install-copy"><b id="installTitle">Установить как приложение</b><span id="installText">Можно добавить на главный экран и пользоваться офлайн.</span></div>
+  <div class="install-actions"><button id="installBtn" class="primary-install" type="button">Установить</button><button id="installClose" type="button">Скрыть</button></div>
+</div>
+<div class="footer">PWA · офлайн · данные хранятся на устройстве · журнал по месяцам · банк отгулов · питание как в расчётке · цифровой ввод времени · минутная фиксация · PDF-отчёт · данные хранятся локально.</div>
+</div>
+
+<div id="printReport"></div>
+
+<script>
+// Pick a storage adapter before loadApp, migrations and plug-ins.
+const salaryLab=(()=>{
+  const real=window.localStorage,prefix='salarytracker-portfolio-demo-web:';
+  const adapter={
+    getItem:key=>real.getItem(prefix+key),
+    setItem:(key,value)=>real.setItem(prefix+key,String(value)),
+    removeItem:key=>real.removeItem(prefix+key)
+  };
+  Object.defineProperty(window,'localStorage',{value:adapter});
+  return Object.freeze({active:false,reset(){
+    for(let i=real.length-1;i>=0;i--){const key=real.key(i);if(key?.startsWith(prefix))real.removeItem(key);}
+    location.replace('./app.html');
+  }});
+})();
+window.salaryLab=salaryLab;
+const APP_KEY='salaryTrackerV6';
+const defaults={
+  baseHours:0,weekendHours:0,grade:'4',hourlyRate:320,serviceYears:0,serviceBonusPct:10,compStartBalance:0,compEarnPerShift:11.2,
+  nightShifts:0,nightHoursPerShift:8,nightHoursActual:0,nightPct:30,
+  overtimeHours:0,overtimeExtraPct:100,overtimeStimPct:15,
+  advance:15000,mealCount:0,mealSubsidyActual:0,mealDeductionActual:0,taxActual:0,
+  regularPremiumPct:20,districtPct:10,extraPremiumPct:5,holidayBonus:0,taxPct:13,extraHours:12
+};
+const persistentKeys=['grade','hourlyRate','serviceYears','serviceBonusPct','nightHoursPerShift','nightPct','overtimeExtraPct','overtimeStimPct','compEarnPerShift','advance','regularPremiumPct','districtPct','extraPremiumPct','taxPct','extraHours'];
+const numericIds=Object.keys(defaults).filter(k=>k!=='grade');
+const el=id=>document.getElementById(id);
+const num=v=>{const n=Number(String(v??'').trim().replace(/\s/g,'').replace(',','.'));return Number.isFinite(n)?n:0};
+const round2=v=>Math.round((v+Number.EPSILON)*100)/100;
+const money=v=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2,minimumFractionDigits:2}).format(v)+' ₽';
+const qty=v=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(v);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
+const typeLabels={weekend:'Выходной — оплата',overtime:'Сверхурочные',compEarn:'Выходной — за отгул',compUse:'Отгул — использован',basePlus:'Тарифные часы +',baseMinus:'Неоплачиваемое отсутствие −',note:'Только запись'};
+let app={version:8,currentMonth:'',months:{},presets:{gradeRates:{'4':320},servicePcts:{'4':10}}};
+let currentMonth='';
+let editingId=null;
+
+function browserMonth(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`}
+function normalizeParams(raw={}){
+  const p={...defaults,...raw};
+  if(raw.mealSubsidyActual==null){
+    const count=Math.max(0,num(raw.mealCount)),employee=Math.max(0,num(raw.mealEmployeePrice)),full=Math.max(employee,num(raw.mealFullPrice));
+    p.mealSubsidyActual=raw.mealMode==='payroll'?round2(count*(full-employee)):0;
+  }
+  if(raw.mealDeductionActual==null){
+    const count=Math.max(0,num(raw.mealCount)),employee=Math.max(0,num(raw.mealEmployeePrice)),full=Math.max(employee,num(raw.mealFullPrice));
+    p.mealDeductionActual=raw.mealMode==='payroll'?round2(count*full):round2(count*employee);
+  }
+  return p;
+}
+function monthTitle(key){if(!/^\d{4}-\d{2}$/.test(key))return key;const [y,m]=key.split('-').map(Number);return new Intl.DateTimeFormat('ru-RU',{month:'long',year:'numeric'}).format(new Date(y,m-1,1))}
+function ensurePresets(){
+  if(!app.presets||typeof app.presets!=='object')app.presets={};
+  if(!app.presets.gradeRates||typeof app.presets.gradeRates!=='object')app.presets.gradeRates={};
+  if(!app.presets.servicePcts||typeof app.presets.servicePcts!=='object')app.presets.servicePcts={};
+  if(app.presets.gradeRates['4']===undefined)app.presets.gradeRates['4']=320;
+  if(app.presets.servicePcts['4']===undefined)app.presets.servicePcts['4']=10;
+}
+function serviceKey(v){const n=num(v);return n>0?String(round2(n)):''}
+function updatePresetHints(){
+  ensurePresets();
+  const g=el('grade')?.value||'custom';
+  const gr=app.presets.gradeRates[g];
+  if(el('gradeRateHint'))el('gradeRateHint').textContent=g==='custom'?'ручная ставка':gr!==undefined?`${g}-й: ${qty(gr)} ₽/ч`:`${g}-й: ставка не сохранена`;
+  const sk=serviceKey(el('serviceYears')?.value);
+  const sp=sk?app.presets.servicePcts[sk]:undefined;
+  if(el('servicePctHint'))el('servicePctHint').textContent=!sk?'введи стаж':sp!==undefined?`${sk} г.: ${qty(sp)}%`:`${sk} г.: % не сохранён`;
+}
+function applyGradePreset(){
+  ensurePresets();const g=el('grade').value,rate=app.presets.gradeRates[g];
+  if(g!=='custom'&&rate!==undefined)el('hourlyRate').value=String(rate).replace('.',',');
+  updatePresetHints();render();
+}
+function applyServicePreset(){
+  ensurePresets();const k=serviceKey(el('serviceYears').value),pct=k?app.presets.servicePcts[k]:undefined;
+  if(pct!==undefined)el('serviceBonusPct').value=String(pct).replace('.',',');
+  updatePresetHints();render();
+}
+async function rememberGradeRate(){
+  ensurePresets();const g=el('grade').value,rate=num(el('hourlyRate').value);
+  if(g==='custom'){alert('Выбери конкретный разряд 4, 5 или 6, чтобы сохранить для него ставку.');return}
+  if(rate<=0){alert('Сначала укажи часовую ставку.');return}
+  if(!await window.stAsk(`Разряд · ${g}\nБыло · ${app.presets.gradeRates[g]??'—'} ₽/ч\nНовое значение · ${qty(rate)} ₽/ч\nДля текущего режима при выборе этого параметра. Архивные месяцы сохранят свои значения.`,'Сохранить тарифную ставку?','Сохранить'))return;
+  app.presets.gradeRates[g]=rate;saveCurrentParams();saveApp();updatePresetHints();window.stToast(`Для ${g}-го разряда сохранено: ${qty(rate)} ₽/ч`);
+}
+async function rememberServicePct(){
+  ensurePresets();const k=serviceKey(el('serviceYears').value),pct=num(el('serviceBonusPct').value);
+  if(!k){alert('Сначала укажи стаж в полных годах.');return}
+  if(pct<0){alert('Процент надбавки не может быть отрицательным.');return}
+  if(!await window.stAsk(`Стаж, лет · ${k}\nБыло · ${app.presets.servicePcts[k]??'—'} %\nНовое значение · ${qty(pct)} %\nДля текущего режима при выборе этого параметра. Архивные месяцы сохранят свои значения.`,'Сохранить надбавку за стаж?','Сохранить'))return;
+  app.presets.servicePcts[k]=pct;saveCurrentParams();saveApp();updatePresetHints();window.stToast(`Для стажа ${k} г. сохранено: ${qty(pct)}%`);
+}
+function todayForMonth(key){const now=new Date();const nowKey=browserMonth();return key===nowKey?`${key}-${String(now.getDate()).padStart(2,'0')}`:`${key}-01`}
+function makeMonth(fromParams=null){const p={...defaults};if(fromParams)persistentKeys.forEach(k=>{if(fromParams[k]!==undefined)p[k]=fromParams[k]});return {params:p,entries:[]}}
+function loadApp(){
+  try{const saved=JSON.parse(localStorage.getItem(APP_KEY)||'null');if(saved&&saved.months){app=saved;app.version=8;ensurePresets();Object.values(app.months).forEach(m=>m.params=normalizeParams(m.params||{}));currentMonth=saved.currentMonth||browserMonth();return}}catch(e){}
+  currentMonth='2026-09';
+  const m=makeMonth(), day=n=>currentMonth+'-'+String(n).padStart(2,'0');
+  Object.assign(m,{useShiftCalendar:true,shiftCalendar:{},scheduledDaysOff:{},vacationDates:{}});
+  Object.assign(m.params,{serviceYears:4,nightAutoV45:true,mealCount:14,mealSubsidyActual:1680,mealDeductionActual:3080,compStartBalance:8,mealSettings:{mode:'auto',subsidyPerMeal:120,costPerMeal:220,hasManual:false}});
+  for(let n=1;n<=30;n++){const pos=(n-1)%8;if(pos<4)m.shiftCalendar[day(n)]=[pos<2?'day':'night'];else m.scheduledDaysOff[day(n)]=true;}
+  const entry=(n,type,start,end,h)=>({id:'demo-'+n,date:day(n),type,start,end,actualHours:h,paidHours:h,comment:'Демонстрационное событие'});
+  m.entries=[entry(1,'overtime','20:00','22:00',2),entry(5,'weekend','10:00','16:00',6),entry(6,'compEarn','10:00','14:00',4),entry(11,'compUse','01:00','03:00',2)];
+  app={version:8,currentMonth,months:{[currentMonth]:m},presets:{gradeRates:{4:320,5:360,6:400},servicePcts:{4:10}}};
+  // Synthetic payslip: exactly two extra night hours; dependent sums are consistent.
+  const samplePayroll={
+    baseHours:181.6,totalHours:187.6,weekendHours:6,overtimeHours:2,nightHours:60,holidayHours:0,
+    hourlyRate:320,grade:'4',serviceBonusPct:10,regularPremiumPct:20,extraPremiumPct:5,districtPct:10,nightPct:30,overtimeExtraPct:100,overtimeStimPct:15,taxPct:13,
+    basePay:60032,regularPremium:13286.40,districtPay:9147.52,weekendPay:1920,holidayBonus:0,overtimeBase:640,overtimeExtra:640,overtimeStim:96,nightPay:5760,serviceBonusPay:6067.20,extraPremium:3033.60,mealSubsidy:1680,otherIncome:0,
+    tax:13299,advance:15000,mealDeduction:3080,otherDeduction:0,gross:102302.72,payNow:70923.72,totalInHand:85923.72,vacationPayNet:0
+  };
+  const values=Object.fromEntries(Object.entries(samplePayroll).map(([field,value])=>[field,{value,source:'official'}]));
+  localStorage.setItem('salaryTrackerPayrollV1',JSON.stringify({version:1,months:{[currentMonth]:{values}}}));
+  saveApp();
+}
+function saveApp(){app.currentMonth=currentMonth;try{localStorage.setItem(APP_KEY,JSON.stringify(app))}catch(e){}}
+function prevMonthKey(key){if(!/^\d{4}-\d{2}$/.test(key))return null;let [y,m]=key.split('-').map(Number);m--;if(m===0){m=12;y--}return `${y}-${String(m).padStart(2,'0')}`}
+function ensureMonth(key){if(!app.months[key]){const prevParams=app.months[currentMonth]?.params||null;const created=makeMonth(prevParams);const pk=prevMonthKey(key);if(pk&&app.months[pk])created.params.compStartBalance=effectiveParams(app.months[pk].params,app.months[pk].entries||[]).compBalance||0;else created.params.compStartBalance=0;app.months[key]=created}return app.months[key]}
+function readParams(){const p={payrollHours:el("payrollHours").checked};numericIds.forEach(id=>p[id]=num(el(id).value));p.grade=el('grade').value;return p}
+function writeParams(p){el("payrollHours").checked=p.payrollHours===true;numericIds.forEach(id=>{el(id).value=String(p[id]??defaults[id]).replace('.',',')});el('grade').value=p.grade||'4';updatePresetHints()}
+function saveCurrentParams(){
+  if(!currentMonth)return;
+  const month=ensureMonth(currentMonth);
+  // Preserve settings added by scripts that have not initialized yet.
+  month.params={...month.params,...readParams()};
+  saveApp();
+}
+
+function normalizeClockValue(value){
+  let raw=String(value??'').trim();
+  if(!raw)return '';
+  let h,m;
+  if(raw.includes(':')){const parts=raw.split(':');if(parts.length!==2)return raw;h=Number(parts[0]);m=Number(parts[1]);}
+  else{const d=raw.replace(/\D/g,'');if(d.length===3){h=Number(d.slice(0,1));m=Number(d.slice(1));}else if(d.length===4){h=Number(d.slice(0,2));m=Number(d.slice(2));}else return raw;}
+  if(!Number.isInteger(h)||!Number.isInteger(m)||h<0||h>23||m<0||m>59)return raw;
+  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`
+}
+function normalizeClockField(id){const input=el(id),v=normalizeClockValue(input.value);if(/^\d{2}:\d{2}$/.test(v))input.value=v;updateDuration()}
+function durationHours(start,end){
+  start=normalizeClockValue(start);end=normalizeClockValue(end);
+  if(!/^\d{2}:\d{2}$/.test(start)||!/^\d{2}:\d{2}$/.test(end))return 0;
+  const [sh,sm]=start.split(':').map(Number),[eh,em]=end.split(':').map(Number);let a=sh*60+sm,b=eh*60+em;if(b<a)b+=1440;return round2((b-a)/60)
+}
+function entryContribution(e){
+  const h=Math.max(0,num(e.paidHours));
+  return {
+    weekend:e.type==='weekend'?h:0,
+    overtime:e.type==='overtime'?h:0,
+    baseDelta:e.type==='basePlus'?h:e.type==='baseMinus'?-h:0,
+    compEarn:e.type==='compEarn'?h:0,
+    compUsed:e.type==='compUse'?h:0,
+    weekendCount:e.type==='weekend'?1:0,
+    overtimeCount:e.type==='overtime'?1:0,
+    compEarnCount:e.type==='compEarn'?1:0
+  }
+}
+function aggregate(entries){return entries.reduce((a,e)=>{const c=entryContribution(e);Object.keys(a).forEach(k=>a[k]+=c[k]||0);return a},{weekend:0,overtime:0,baseDelta:0,compEarn:0,compUsed:0,weekendCount:0,overtimeCount:0,compEarnCount:0})}
+function effectiveParams(params,entries){
+  const a=aggregate(entries);
+  return {
+    ...params,
+    baseHours:Math.max(0,num(params.baseHours)+a.baseDelta),
+    // Если категория ведётся в журнале, журнал — источник истины. Ручной итог не прибавляем второй раз.
+    weekendHours:Math.max(0,!params.payrollHours && a.weekendCount>0?a.weekend:num(params.weekendHours)),
+    overtimeHours:Math.max(0,!params.payrollHours && a.overtimeCount>0?a.overtime:num(params.overtimeHours)),
+    compBalance:round2(num(params.compStartBalance)+a.compEarn-a.compUsed)
+  }
+}
+function calculate(p,overrides={}){
+  p={...p,...overrides};
+  const totalHours=Math.max(0,p.baseHours)+Math.max(0,p.weekendHours);
+  const basePay=round2(totalHours*p.hourlyRate);
+  const nightHours=Math.max(0,p.nightHoursActual);
+  const nightPay=round2(nightHours*p.hourlyRate*p.nightPct/100);
+  const overtimeBase=round2(Math.max(0,p.overtimeHours)*p.hourlyRate);
+  const overtimeExtra=round2(overtimeBase*p.overtimeExtraPct/100);
+  const overtimeStim=round2(overtimeBase*p.overtimeStimPct/100);
+  const regularPremium=round2((basePay+nightPay+overtimeBase)*p.regularPremiumPct/100);
+  const weekendPay=round2(Math.max(0,p.weekendHours)*p.hourlyRate);
+  const serviceBonusPay=round2((basePay+overtimeBase)*p.serviceBonusPct/100);
+  const extraPremium=round2((basePay+overtimeBase)*p.extraPremiumPct/100);
+  const salaryBeforeDistrict=round2(basePay+nightPay+overtimeBase+overtimeExtra+overtimeStim+regularPremium+weekendPay+serviceBonusPay+extraPremium+p.holidayBonus);
+  const districtPay=round2(salaryBeforeDistrict*p.districtPct/100);
+  const mealSubsidy=round2(Math.max(0,p.mealSubsidyActual));
+  const mealDeduction=round2(Math.max(0,p.mealDeductionActual));
+  const gross=round2(salaryBeforeDistrict+districtPay+mealSubsidy);
+  const taxCalculated=Math.round(gross*p.taxPct/100);
+  const tax=Math.max(0,num(p.taxActual))>0?round2(Math.max(0,num(p.taxActual))):taxCalculated;
+  const payNow=round2(gross-tax-p.advance-mealDeduction);
+  const totalInHand=round2(payNow+p.advance);
+  return {totalHours,basePay,nightHours,nightPay,overtimeBase,overtimeExtra,overtimeStim,regularPremium,weekendPay,serviceBonusPay,extraPremium,salaryBeforeDistrict,districtPay,mealSubsidy,mealDeduction,gross,tax,taxCalculated,payNow,totalInHand};
+}
+function updateEntryMode(force=false){
+  const type=el('entryType').value;
+  const h=durationHours(el('entryStart').value,el('entryEnd').value);
+  if(type==='compEarn'){
+    el('entryHoursLabel').textContent='Отгул начислится, ч';el('entryHoursHint').textContent='автоматом 11,2';
+    if(force||!el('entryPaidHours').value)el('entryPaidHours').value=String(num(el('compEarnPerShift').value)||11.2).replace('.',',');
+  }else if(type==='compUse'){
+    el('entryHoursLabel').textContent='Отгул использовано, ч';el('entryHoursHint').textContent='по факту времени';
+    if(h>0&&(force||document.activeElement!==el('entryPaidHours')))el('entryPaidHours').value=String(h).replace('.',',');
+  }else if(type==='note'){
+    el('entryHoursLabel').textContent='Часы';el('entryHoursHint').textContent='не влияют на расчёт';
+  }else{
+    el('entryHoursLabel').textContent=type==='baseMinus'?'Неоплачиваемые часы':'Часы к оплате';el('entryHoursHint').textContent='можно поправить';
+    if(h>0&&(force||document.activeElement!==el('entryPaidHours')))el('entryPaidHours').value=String(h).replace('.',',');
+  }
+}
+function updateDuration(){
+  const h=durationHours(el('entryStart').value,el('entryEnd').value),type=el('entryType').value;
+  if(h>0){el('durationNote').textContent=`Фактическая длительность: ${qty(h)} ч (${Math.round(h*60)} мин). ${type==='compEarn'?'За выход в банк отгулов начислится фиксированное количество часов.':'Часы к учёту можно изменить вручную.'}`}
+  else el('durationNote').textContent=type==='compEarn'?'Можно указать фактическое время выхода. В банк отгулов по умолчанию начислится 11,2 ч.':'Укажи начало и окончание — длительность посчитается автоматически.';
+  updateEntryMode(false)
+}
+function resetEntryForm(){editingId=null;el('entryDate').value=todayForMonth(currentMonth);el('entryType').value='weekend';el('entryStart').value='';el('entryEnd').value='';el('entryPaidHours').value='';el('entryComment').value='';el('addEntryBtn').textContent='+ Зафиксировать';el('cancelEditBtn').hidden=true;updateDuration()}
+function validateEntry(){const date=el('entryDate').value,type=el('entryType').value,hours=Math.max(0,num(el('entryPaidHours').value));if(!date||date.slice(0,7)!==currentMonth){alert('Дата записи должна относиться к выбранному расчётному месяцу.');return null}if(type!=='note'&&hours<=0){alert('Укажи часы к учёту или время начала и окончания.');return null}let start=normalizeClockValue(el('entryStart').value),end=normalizeClockValue(el('entryEnd').value);const hasStart=String(el('entryStart').value).trim(),hasEnd=String(el('entryEnd').value).trim();if((hasStart&&!/^\d{2}:\d{2}$/.test(start))||(hasEnd&&!/^\d{2}:\d{2}$/.test(end))){alert('Время введено неверно. Можно написать 2201 — приложение превратит это в 22:01.');return null}el('entryStart').value=start;el('entryEnd').value=end;return {date,type,start,end,actualHours:durationHours(start,end),paidHours:type==='note'?0:hours,comment:el('entryComment').value.trim()}}
+function addOrUpdateEntry(){const data=validateEntry();if(!data)return;const m=ensureMonth(currentMonth);if(editingId){const i=m.entries.findIndex(e=>e.id===editingId);if(i>=0)m.entries[i]={...m.entries[i],...data}}else m.entries.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),...data,createdAt:new Date().toISOString()});m.entries.sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));saveApp();resetEntryForm();render()}
+function editEntry(id){const e=ensureMonth(currentMonth).entries.find(x=>x.id===id);if(!e)return;editingId=id;el('entryDate').value=e.date;el('entryType').value=e.type;el('entryStart').value=e.start||'';el('entryEnd').value=e.end||'';el('entryPaidHours').value=String(e.paidHours??'').replace('.',',');el('entryComment').value=e.comment||'';el('addEntryBtn').textContent='✓ Сохранить';el('cancelEditBtn').hidden=false;updateDuration();updateEntryMode(false);window.scrollTo({top:0,behavior:'smooth'})}
+async function deleteEntry(id){const m=ensureMonth(currentMonth);const e=m.entries.find(x=>x.id===id);if(!e)return;if(!await window.stAsk(`Удалить запись ${e.date} — ${typeLabels[e.type]}?`))return;m.entries=m.entries.filter(x=>x.id!==id);saveApp();render()}
+function entryImpact(entry,params,entries){const full=calculate(effectiveParams(params,entries)).totalInHand;const without=calculate(effectiveParams(params,entries.filter(e=>e.id!==entry.id))).totalInHand;return round2(full-without)}
+function fmtDate(s){if(!s)return'';const [y,m,d]=s.split('-');return `${d}.${m}.${y}`}
+function renderLedger(params,entries){
+  const a=aggregate(entries),effective=effectiveParams(params,entries);
+  el('logWeekendHours').textContent=qty(a.weekend)+' ч';el('logOvertimeHours').textContent=qty(a.overtime)+' ч';
+  el('logCompStart').textContent=qty(params.compStartBalance)+' ч';el('logCompEarn').textContent='+'+qty(a.compEarn)+' ч';el('logCompUsed').textContent=qty(a.compUsed)+' ч';el('logCompBalance').textContent=qty(effective.compBalance)+' ч';el('logCount').textContent=entries.length;
+  el('compBalanceFormula').textContent=`Банк отгулов: ${qty(params.compStartBalance)} + ${qty(a.compEarn)} − ${qty(a.compUsed)} = ${qty(effective.compBalance)} ч`;
+  const body=el('ledgerBody');
+  if(!entries.length){body.innerHTML='<tr><td colspan="8" class="empty">Пока пусто. Зафиксируй первый выход, сверхурочку или движение отгула 👆</td></tr>'}
+  else body.innerHTML=entries.map(e=>{const imp=entryImpact(e,params,entries);const time=e.start||e.end?`${esc(e.start||'—')}–${esc(e.end||'—')}`:'—';const hours=e.type==='note'?'—':qty(e.paidHours)+' ч';const impText=Math.abs(imp)<0.005?'—':`${imp>=0?'+':''}${money(imp)}`;return `<tr><td>${fmtDate(e.date)}</td><td>${esc(typeLabels[e.type]||e.type)}</td><td>${time}</td><td class="num">${e.actualHours?qty(e.actualHours)+' ч':'—'}</td><td class="num"><b>${hours}</b></td><td class="num ${imp>0?'positive':imp<0?'danger':''}">${impText}</td><td>${esc(e.comment)||'<span class="muted">—</span>'}</td><td><button class="tiny-btn" data-edit="${e.id}">✎</button><button class="tiny-btn delete" data-delete="${e.id}">×</button></td></tr>`}).join('');
+  body.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editEntry(b.dataset.edit));body.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteEntry(b.dataset.delete));
+  const base=calculate(params).totalInHand,full=calculate(effective).totalInHand,impact=round2(full-base);el('journalNetImpact').textContent=(impact>=0?'+':'')+money(impact);el('journalNetImpact').className=impact>=0?'positive':'danger';
+}
+function renderPrint(params,entries,effective,r){
+  const a=aggregate(entries);const rows=entries.map(e=>`<tr><td>${fmtDate(e.date)}</td><td>${esc(typeLabels[e.type]||e.type)}</td><td>${esc(e.start||'—')}–${esc(e.end||'—')}</td><td class="right">${e.actualHours?qty(e.actualHours):'—'}</td><td class="right">${e.type==='note'?'—':qty(e.paidHours)}</td><td>${esc(e.comment)||'—'}</td></tr>`).join('')||'<tr><td colspan="6">Записей нет</td></tr>';
+  const weekendSource=!params.payrollHours && a.weekendCount>0?'журнал':'ручной итог',overtimeSource=!params.payrollHours && a.overtimeCount>0?'журнал':'ручной итог';
+  el('printReport').innerHTML=`<h1>Личный табель — ${esc(monthTitle(currentMonth))}</h1><div class="p-muted">Сформировано ${new Date().toLocaleString('ru-RU')}. Прогноз по текущей модели расчёта.</div><div class="p-summary"><div class="p-box">Разряд / ставка<b>${esc(params.grade==='custom'?'Другой':params.grade+'-й')} · ${qty(params.hourlyRate)} ₽/ч</b></div><div class="p-box">Стаж / надбавка<b>${params.serviceYears?qty(params.serviceYears)+' г.':'—'} · ${qty(params.serviceBonusPct)}%</b></div><div class="p-box">Обычные часы<b>${qty(effective.baseHours)} ч</b></div><div class="p-box">Выходные<b>${qty(effective.weekendHours)} ч</b><small>${weekendSource}</small></div><div class="p-box">Сверхурочные<b>${qty(effective.overtimeHours)} ч</b><small>${overtimeSource}</small></div><div class="p-box">Банк отгулов<b>${qty(effective.compBalance)} ч</b></div><div class="p-box">Ночные<b>${qty(effective.nightHoursActual)} ч</b></div><div class="p-box">На руки с авансом<b>${money(r.totalInHand)}</b></div></div><h2>Журнал факта</h2><table><thead><tr><th>Дата</th><th>Тип</th><th>Время</th><th>Факт, ч</th><th>К учёту, ч</th><th>Комментарий</th></tr></thead><tbody>${rows}</tbody></table><h2>Контрольные итоги</h2><table><tbody><tr><td>Выходные за оплату из журнала</td><td class="right">${qty(a.weekend)} ч</td></tr><tr><td>Сверхурочные из журнала</td><td class="right">${qty(a.overtime)} ч</td></tr><tr><td>Отгул — было на начало месяца</td><td class="right">${qty(params.compStartBalance)} ч</td></tr><tr><td>Отгул заработано</td><td class="right">+${qty(a.compEarn)} ч</td></tr><tr><td>Отгул использовано</td><td class="right">−${qty(a.compUsed)} ч</td></tr><tr><td>Остаток банка отгулов</td><td class="right">${qty(effective.compBalance)} ч</td></tr><tr><td>Оплата по тарифу / окладу</td><td class="right">${money(r.basePay)}</td></tr><tr><td>Основная премия</td><td class="right">${money(r.regularPremium)}</td></tr><tr><td>Районный коэффициент</td><td class="right">${money(r.districtPay)}</td></tr><tr><td>Доплата за выходные дни</td><td class="right">${money(r.weekendPay)}</td></tr><tr><td>Основная оплата сверхурочных</td><td class="right">${money(r.overtimeBase)}</td></tr><tr><td>Доплата за сверхурочные 100%</td><td class="right">${money(r.overtimeExtra)}</td></tr><tr><td>Доплата стим. выплат за сверх. вр.</td><td class="right">${money(r.overtimeStim)}</td></tr><tr><td>Доплата за ночное время</td><td class="right">${money(r.nightPay)}</td></tr><tr><td>Надбавка за стаж</td><td class="right">${money(r.serviceBonusPay)}</td></tr><tr><td>Дотация на питание</td><td class="right">${money(r.mealSubsidy)}</td></tr><tr><td><b>Итого начислено</b></td><td class="right"><b>${money(r.gross)}</b></td></tr><tr><td>НДФЛ${effective.taxActual>0?' (по расчётке)':' (расчётный)'}</td><td class="right">−${money(r.tax)}</td></tr><tr><td>За питание</td><td class="right">−${money(r.mealDeduction)}</td></tr><tr><td>Количество обедов</td><td class="right">${qty(effective.mealCount)}</td></tr></tbody></table><div class="p-total">Прогноз на руки с авансом: ${money(r.totalInHand)}</div>`;
+}
+function render(){
+  saveCurrentParams();const m=ensureMonth(currentMonth),params=m.params,entries=m.entries,effective=effectiveParams(params,entries),r=calculate(effective);
+  renderLedger(params,entries);
+  el('totalInHand').innerHTML=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2,minimumFractionDigits:2}).format(r.totalInHand)+' <small>₽</small>';
+  el('payNow').textContent=money(r.payNow);el('gross').textContent=money(r.gross);el('effectiveBaseHours').textContent=qty(effective.baseHours)+' ч';el('effectiveWeekendHours').textContent=qty(effective.weekendHours)+' ч';el('effectiveOvertimeHours').textContent=qty(effective.overtimeHours)+' ч';el('compBalanceOut').textContent=qty(effective.compBalance)+' ч';el('totalHours').textContent=qty(r.totalHours)+' ч';el('nightHoursOut').textContent=qty(r.nightHours)+' ч';
+  ['basePay','nightPay','regularPremium','weekendPay','overtimeBase','overtimeExtra','overtimeStim','serviceBonusPay','extraPremium','districtPay','mealSubsidy'].forEach(k=>el(k).textContent=money(r[k]));
+  el('otherIncome').textContent=money(effective.holidayBonus);el('tax').textContent='−'+money(r.tax);if(el('taxCalculatedV35')) el('taxCalculatedV35').textContent=money(Math.round(r.gross*effective.taxPct/100));if(el('taxCalculated'))el('taxCalculated').textContent=money(r.taxCalculated);el('advanceOut').textContent='−'+money(effective.advance);el('mealOut').textContent='−'+money(r.mealDeduction);
+  const mealCount=Math.max(0,effective.mealCount),mealAvgFull=mealCount?round2(r.mealDeduction/mealCount):0,mealAvgOwn=mealCount?round2((r.mealDeduction-r.mealSubsidy)/mealCount):0;el('mealAvgFull').textContent=qty(mealCount)+' / '+money(mealAvgFull);el('mealAvgOwn').textContent=money(mealAvgOwn);
+  const plus12=calculate({...effective,weekendHours:effective.weekendHours+12}),perHour=round2((plus12.totalInHand-r.totalInHand)/12),extraCalc=calculate({...effective,weekendHours:effective.weekendHours+Math.max(0,effective.extraHours)}),extra=round2(extraCalc.totalInHand-r.totalInHand);el('extraPerHour').textContent=money(perHour);el('extra12').textContent=money(round2(plus12.totalInHand-r.totalInHand));el('extraResult').textContent='+'+money(extra);
+  renderPrint(params,entries,effective,r);saveApp();
+}
+function switchMonth(key){if(!key||key===currentMonth)return;saveCurrentParams();currentMonth=key;app.currentMonth=key;const m=ensureMonth(key);writeParams(m.params);el('monthPicker').value=key;resetEntryForm();render()}
+async function resetMonth(){if(!await window.stAsk(`Сбросить часы и журнал за ${monthTitle(currentMonth)}? Ставка, проценты и начальный остаток отгулов сохранятся.`))return;const prev=ensureMonth(currentMonth).params;const start=num(prev.compStartBalance);app.months[currentMonth]=makeMonth(prev);app.months[currentMonth].params.compStartBalance=start;writeParams(app.months[currentMonth].params);resetEntryForm();saveApp();render()}
+function exportArchive(){saveCurrentParams();const blob=new Blob([JSON.stringify(app,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`salary-archive-${currentMonth}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+
+loadApp();ensurePresets();ensureMonth(currentMonth);el('monthPicker').value=currentMonth;writeParams(app.months[currentMonth].params);resetEntryForm();
+el('payrollHours').addEventListener('change',()=>render());
+numericIds.forEach(id=>el(id).addEventListener('input',render));el('grade').addEventListener('change',applyGradePreset);el('serviceYears').addEventListener('change',applyServicePreset);el('serviceYears').addEventListener('blur',applyServicePreset);el('rememberGradeRateBtn').addEventListener('click',rememberGradeRate);el('rememberServicePctBtn').addEventListener('click',rememberServicePct);el('hourlyRate').addEventListener('input',updatePresetHints);el('serviceBonusPct').addEventListener('input',updatePresetHints);
+['nightShifts','nightHoursPerShift'].forEach(id=>el(id).addEventListener('input',()=>{const shifts=num(el('nightShifts').value),perShift=num(el('nightHoursPerShift').value);el('nightHoursActual').value=String(round2(shifts*perShift)).replace('.',',');render()}));
+el('entryStart').addEventListener('input',updateDuration);el('entryEnd').addEventListener('input',updateDuration);el('entryStart').addEventListener('blur',()=>normalizeClockField('entryStart'));el('entryEnd').addEventListener('blur',()=>normalizeClockField('entryEnd'));el('entryType').addEventListener('change',()=>{el('entryPaidHours').value='';updateEntryMode(true);updateDuration()});el('addEntryBtn').addEventListener('click',addOrUpdateEntry);el('cancelEditBtn').addEventListener('click',resetEntryForm);el('monthPicker').addEventListener('change',e=>switchMonth(e.target.value));
+document.querySelectorAll('[data-extra]').forEach(b=>b.addEventListener('click',()=>{el('extraHours').value=b.dataset.extra;render()}));
+el('resetMonthBtn').addEventListener('click',resetMonth);el('printBtn').addEventListener('click',()=>{render();window.print()});el('exportBtn').addEventListener('click',exportArchive);
+render();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+
+
+
+
+<script>
+(() => {
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const isiOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const bar = document.getElementById('installBar');
+  const btn = document.getElementById('installBtn');
+  const close = document.getElementById('installClose');
+  const title = document.getElementById('installTitle');
+  const text = document.getElementById('installText');
+  let deferredPrompt = null;
+
+  if (!isStandalone && localStorage.getItem('salaryInstallHintHidden') !== '1') {
+    if (isiOS) {
+      if (bar) bar.style.display = 'flex';
+      if (title) title.textContent = 'На iPhone: добавить на экран «Домой»';
+      if (text) text.textContent = 'Открой в Safari → Поделиться → «На экран Домой». После этого работает как отдельное приложение и офлайн.';
+      if (btn) { btn.textContent = 'Понятно'; btn.addEventListener('click', () => bar.style.display='none'); }
+    }
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault(); deferredPrompt = e;
+    if (!isStandalone && bar) bar.style.display = 'flex';
+    if (btn) btn.textContent = 'Установить';
+  });
+
+  if (btn && !isiOS) btn.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    try { await deferredPrompt.userChoice; } catch (_) {}
+    deferredPrompt = null;
+    if (bar) bar.style.display = 'none';
+  });
+
+  if (close) close.addEventListener('click', () => {
+    localStorage.setItem('salaryInstallHintHidden','1');
+    if (bar) bar.style.display = 'none';
+  });
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    navigator.serviceWorker.register('./sw.js', {scope:'./'}).catch(console.error);
+  }
+})();
+</script>
+
+<script src="./tariff_patch.js"></script>
+<script src="./month_archive.js"></script>
+<script src="./night_patch.js"></script>
+<script src="./redesign.js"></script>
+</body>
+</html>
