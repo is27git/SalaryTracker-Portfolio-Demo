@@ -1,4 +1,4 @@
-// Portfolio landing refresh 3: refresh cached assets using the existing install handler.
+// Portfolio landing refresh 4: load the approved video section using the existing install handler.
 const PREFIX='salarytracker-portfolio-demo-web:';
 const CACHE=PREFIX+self.registration.scope;
 const ASSETS=['./','./index.html','./app.html','./style.css','./demo-app.css','./redesign.css','./redesign.js','./tariff_patch.js','./month_archive.js','./night_patch.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/apple-touch-icon.png'];
