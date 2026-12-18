@@ -6,6 +6,8 @@
 
 **Как открыть:** перейдите на демонстрационную страницу по ссылке в разделе About этого репозитория. Для локального запуска: `python -m http.server 8000`, затем открыть `http://localhost:8000`.
 
+**Видеодемонстрация (61 секунда):** [смотреть на странице демо](https://is27git.github.io/SalaryTracker-Portfolio-Demo/#video-demo) · [MP4](https://is27git.github.io/SalaryTracker-Portfolio-Demo/SalaryTracker-Portfolio-Demo-v3.mp4).
+
 ## Что попробовать
 
 - Открыть заполненный демонстрационный месяц и календарь смен.
